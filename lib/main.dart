@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gerenciamento_estado_value_notifier/presentation/controllers/theme_controller.dart';
+import 'package:gerenciamento_estado_value_notifier/presentation/pages/my_home_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -23,57 +24,6 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
         );
       },
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  @override
-  initState() {
-    super.initState();
-    themeController.addListener(callback);
-  }
-
-  void callback() {
-    setState(() {});
-  }
-
-  @override
-  dispose() {
-    themeController.removeListener(callback);
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Change Notifier')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Trocar tema do aplicativo'),
-            ListenableBuilder(
-              listenable: themeController,
-              builder: (context, child) {
-                return Switch(
-                  value: themeController.isDarkTheme,
-                  onChanged: (value) {
-                    themeController.toggleTheme();
-                  },
-                );
-              },
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
