@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 
-class ThemeController extends ChangeNotifier {
-  bool _isDarkTheme = false;
-
-  bool get isDarkTheme => _isDarkTheme;
+class ThemeController extends ValueNotifier<bool> {
+  ThemeController() : super(false);
 
   void toggleTheme() {
-    _isDarkTheme = !_isDarkTheme;
-    notifyListeners();
+    value = !value;
   }
 }

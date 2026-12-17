@@ -34,11 +34,11 @@ class _MyHomePageState extends State<MyHomePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('Trocar tema do aplicativo'),
-            ListenableBuilder(
-              listenable: themeController,
-              builder: (context, child) {
+            ValueListenableBuilder<bool>(
+              valueListenable: themeController,
+              builder: (context, value, child) {
                 return Switch(
-                  value: themeController.isDarkTheme,
+                  value: value,
                   onChanged: (value) {
                     themeController.toggleTheme();
                   },

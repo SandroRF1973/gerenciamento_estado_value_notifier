@@ -14,12 +14,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: themeController,
-      builder: (context, child) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: themeController,
+      builder: (context, value, child) {
         return MaterialApp(
           title: 'Flutter Demo',
-          theme: themeController.isDarkTheme ? ThemeData.dark() : ThemeData.light(),
+          theme: value ? ThemeData.dark() : ThemeData.light(),
           home: const MyHomePage(),
           debugShowCheckedModeBanner: false,
         );
